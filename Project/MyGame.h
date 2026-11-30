@@ -3,9 +3,9 @@
 class MyGame :public REFramework
 {
 public:
-	void Initialize()override;
-	void Finalize()override;
-	void Update()override;
-	void Draw()override;
+	void OnInitialize()override;
+	void OnFinalize()override;
+	void OnUpdate()override;
+	void OnDraw()override;
 };
 

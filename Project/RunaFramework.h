@@ -3,13 +3,17 @@ class REFramework
 {
 private:
 	bool endRequest_ = false;
+	virtual void OnInitialize();
+	virtual void OnFinalize();
+	virtual void OnUpdate();
+	virtual void OnDraw() = 0;
+	bool IsEndRequest() const { return endRequest_; }
+
+protected:
+	void RequestExit();
+	
 public:
 	virtual ~REFramework() = default;
-	virtual void Initialize();
-	virtual void Finalize();
-	virtual void Update();
-	virtual void Draw() = 0;
-	virtual bool IsEndRequest() { return endRequest_; }
 	void Run();
 };
 
