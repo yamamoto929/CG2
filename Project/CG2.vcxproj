@@ -236,7 +236,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="RunaEngine\Math\Vector3.cpp" />
     <ClCompile Include="RunaEngine\Math\WVPMatrix.cpp" />
     <ClCompile Include="RunaEngine\UI\ImGuiManager.cpp" />
-    <ClCompile Include="RunaFramework.cpp" />
+    <ClCompile Include="RunaEngine\Framework\RunaFramework.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MyGame.h" />
@@ -299,7 +299,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="RunaEngine\Math\Vector4.h" />
     <ClInclude Include="RunaEngine\Math\WVPMatrix.h" />
     <ClInclude Include="RunaEngine\UI\ImGuiManager.h" />
-    <ClInclude Include="RunaFramework.h" />
+    <ClInclude Include="RunaEngine\Framework\RunaFramework.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="RunaEngine\Graphics\Object3d.PS.hlsl">
