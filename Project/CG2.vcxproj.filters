@@ -165,7 +165,7 @@
     <ClCompile Include="RunaEngine\Graphics\ParticleManager.cpp">
       <Filter>RunaEngine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="MyGame.cpp">
+    <ClCompile Include="application\MyGame.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="RunaEngine\Framework\RunaFramework.cpp">
@@ -350,7 +350,7 @@
     <ClInclude Include="RunaEngine\Graphics\ParticleManager.h">
       <Filter>RunaEngine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="MyGame.h">
+    <ClInclude Include="application\MyGame.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="RunaEngine\Framework\RunaFramework.h">
