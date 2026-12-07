@@ -1,4 +1,6 @@
 #pragma once
+
+#include "application/Scene/SceneFactory.h"
 class REFramework
 {
 private:
@@ -11,6 +13,8 @@ private:
 
 protected:
 	void RequestExit();
+	// シーンファクトリー
+	AbstractSceneFactory* sceneFactory_ = nullptr;
 	
 public:
 	virtual ~REFramework() = default;
