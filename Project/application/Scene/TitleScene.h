@@ -1,5 +1,6 @@
 #pragma once
 #include "BaseScene.h"
+#include <RunaEngine.h>
 class TitleScene:public BaseScene
 {
 public:
@@ -8,5 +9,5 @@ public:
 	void Update()override;
 	void Draw()override;
 private:
-
+	RunaEngine::Sprite* sprite_ = nullptr;
 };

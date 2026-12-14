@@ -2,6 +2,7 @@
 #include "AffineMatrix.h"
 #include "ConvertString.h"
 #include "WVPMatrix.h"
+#include "RunaEngine/Graphics/ParticleManager.h"
 #include <cassert>
 #include <filesystem>
 #include <algorithm>
@@ -49,6 +50,12 @@ namespace RunaEngine {
 			&shaderCompiler_,
 			directXCommon_.GetDXGIFormat(),
 			DXGI_FORMAT_D24_UNORM_S8_UINT
+		);
+		ParticleManager::GetInstance().Initialize(
+			&directXCommon_, 
+			&textureManager_, 
+			&graphicsPipeline_, 
+			&shaderCompiler_
 		);
 		primitiveGraphicsPipeline_.Initialize(
 			directXCommon_.GetDevice(),
@@ -134,6 +141,7 @@ namespace RunaEngine {
 			// 未送信の描画を含めて完了させてから、参照先を片付ける。
 			directXCommon_.FlushCommands();
 			frameActive_ = false;
+			ParticleManager::GetInstance().Shutdown();
 			textureManager_.ReleaseUploadResources();
 			sceneClearRequested_ = true;
 			ReleasePendingResources();
