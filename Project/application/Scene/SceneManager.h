@@ -1,5 +1,5 @@
 #pragma once
-#include "BaseScene.h"
+#include "RunaEngine/Framework/Scene/BaseScene.h"
 #include <string>
 class AbstractSceneFactory;
 class SceneManager

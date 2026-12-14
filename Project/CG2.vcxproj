@@ -243,9 +243,9 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="application\Scene\SceneManager.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="application\Scene\AbstractSceneFactory.h" />
+    <ClInclude Include="RunaEngine\Framework\Scene\AbstractSceneFactory.h" />
     <ClInclude Include="application\MyGame.h" />
-    <ClInclude Include="application\Scene\BaseScene.h" />
+    <ClInclude Include="RunaEngine\Framework\Scene\BaseScene.h" />
     <ClInclude Include="application\Scene\GamePlayScene.h" />
     <ClInclude Include="RunaEngine\Graphics\ParticleManager.h" />
     <ClInclude Include="RunaEngine\Graphics\Camera.h" />

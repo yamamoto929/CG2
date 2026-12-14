@@ -1,5 +1,5 @@
 #include "SceneManager.h"
-#include "AbstractSceneFactory.h"
+#include "RunaEngine/Framework/Scene/AbstractSceneFactory.h"
 #include <assert.h>
 SceneManager::~SceneManager() {
 

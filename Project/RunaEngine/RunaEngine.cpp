@@ -242,6 +242,7 @@ namespace RunaEngine {
 		model = nullptr;
 		if (!frameActive_) { ReleasePendingResources(); }
 	}
+
 	void Engine::UnloadTexture(uint32_t handle) {
 		if (IsTextureInUse(handle)) { return; }
 		if (std::find(pendingTextures_.begin(), pendingTextures_.end(), handle) != pendingTextures_.end()) { return; }
@@ -249,19 +250,23 @@ namespace RunaEngine {
 		pendingTextures_.push_back(handle);
 		if (!frameActive_) { ReleasePendingResources(); }
 	}
+
 	void Engine::ClearScene() {
 		sceneClearRequested_ = true;
 		if (!frameActive_) { ReleasePendingResources(); }
 	}
+
 	void Engine::SetObjectTexture(Object3D* object, const std::string& texturePath) {
 		const uint32_t handle = LoadTexture(texturePath);
 		if (handle != 0) { object->SetTextureHandle(handle); }
 	}
+
 	bool Engine::IsTextureInUse(uint32_t handle) const {
 		return resourceManager_.UsesTexture(handle)
 			|| std::any_of(sprites_.begin(), sprites_.end(), [handle](const auto& sprite) { return sprite->GetTextureHandle() == handle; })
 			|| std::any_of(object3Ds_.begin(), object3Ds_.end(), [handle](const auto& object) { return object->GetTextureOverride() == handle; });
 	}
+
 	void Engine::ReleasePendingResources() {
 		if (frameActive_) { return; }
 
@@ -271,7 +276,10 @@ namespace RunaEngine {
 		if (textureManager_.HasPendingUploads()) {
 			directXCommon_.FlushCommands();
 			textureManager_.ReleaseUploadResources();
-		} else { directXCommon_.WaitForIdle(); }
+		} else {
+			directXCommon_.WaitForIdle(); 
+		}
+
 		if (sceneClearRequested_) {
 			spriteDrawCommands_.clear();
 			sprites_.clear(); object3Ds_.clear(); primitive3Ds_.clear(); drawModelObjects_.clear();

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "application/Scene/SceneFactory.h"
+class AbstractSceneFactory;
 class REFramework
 {
 private:

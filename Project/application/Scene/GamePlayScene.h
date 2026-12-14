@@ -1,6 +1,6 @@
 #pragma once
 
-#include "BaseScene.h"
+#include "RunaEngine/Framework/Scene/BaseScene.h"
 class GamePlayScene:public BaseScene
 {
 	void Initialize()override;

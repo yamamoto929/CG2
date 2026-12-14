@@ -368,10 +368,10 @@
     <ClInclude Include="RunaEngine\Framework\RunaFramework.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="application\Scene\AbstractSceneFactory.h">
+    <ClInclude Include="RunaEngine\Framework\Scene\AbstractSceneFactory.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="application\Scene\BaseScene.h">
+    <ClInclude Include="RunaEngine\Framework\Scene\BaseScene.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="application\Scene\SceneFactory.h">
