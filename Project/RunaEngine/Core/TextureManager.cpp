@@ -4,7 +4,7 @@
 #include <filesystem>
 #include <algorithm>
 void TextureManager::Initialize(ID3D12Device* device, ID3D12GraphicsCommandList* commandList, uint32_t maxTextureCount) {
-
+	maxTextureCount_ = maxTextureCount;
 	// SRV用のディスクリプタヒープ
 	device_ = device;
 	commandList_ = commandList;
