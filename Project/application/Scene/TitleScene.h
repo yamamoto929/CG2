@@ -9,5 +9,7 @@ public:
 	void Update()override;
 	void Draw()override;
 private:
-	RunaEngine::Sprite* sprite_ = nullptr;
+	RunaEngine::Model* model_ = nullptr;
+	RunaEngine::ModelDrawParameters param_;
+	RunaEngine::Transform transform_;
 };

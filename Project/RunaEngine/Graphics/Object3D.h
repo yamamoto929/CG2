@@ -22,7 +22,9 @@ namespace RunaEngine {
 			{ 0.0f, 0.0f, 0.0f },
 		};
 		FrameBuffer<TransformationMatrix> transformationMatrix_;
+		FrameBuffer<Vector3> cameraBuffer_;
 		TransformationMatrix transformationMatrixData_{};
+		Vector3 cameraWorldPosition_{};
 		std::optional<uint32_t> textureOverride_;
 		Model* model_ = nullptr;
 		Matrix4x4 worldMatrix_{};
@@ -34,7 +36,10 @@ namespace RunaEngine {
 
 		void SetModel(Model* model) { model_ = model; }
 		Model* GetModel() const { return model_; }
-		void BeginFrame() { transformationMatrix_.BeginFrame(); }
+		void BeginFrame() {
+			transformationMatrix_.BeginFrame();
+			cameraBuffer_.BeginFrame();
+		}
 		void SetTextureHandle(uint32_t handle) { textureOverride_ = handle; }
 		void ClearTextureOverride() { textureOverride_.reset(); }
 		std::optional<uint32_t> GetTextureOverride() const { return textureOverride_; }
@@ -45,7 +50,7 @@ namespace RunaEngine {
 		const Matrix4x4& GetWorldMatrix() const { return worldMatrix_; }
 		const Matrix4x4& GetWVPMatrix() const { return wvpMatrix_; }
 
-		void Update(const Matrix4x4& viewMatrix, const Matrix4x4& projectionMatrix);
+		void Update(const Matrix4x4& viewMatrix, const Matrix4x4& projectionMatrix, const Vector3& cameraWorldPosition);
 		void Draw(
 			ID3D12GraphicsCommandList* commandList,
 			TextureManager* textureManager,

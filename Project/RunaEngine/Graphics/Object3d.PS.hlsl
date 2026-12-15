@@ -8,6 +8,7 @@ struct Material
     float32_t4 color;
     int32_t lightingMode;
     float32_t4x4 uvTransform;
+    float32_t shininess;
 };
 struct DirectionalLight
 {
@@ -19,10 +20,15 @@ struct PixelShaderOutput
 {
     float32_t4 color : SV_TARGET0;
 };
+struct Camera
+{
+    float32_t3 worldPosition;
+};
 ConstantBuffer<Material> gMaterial : register(b0);
 Texture2D<float32_t4> gTexture : register(t0);
 SamplerState gSampler : register(s0);
 ConstantBuffer<DirectionalLight> gDirectionalLight : register(b1);
+ConstantBuffer<Camera> gCamera : register(b2);
 
 PixelShaderOutput main(VertexShaderOutput input)
 {
@@ -57,17 +63,26 @@ PixelShaderOutput main(VertexShaderOutput input)
     } else if (gMaterial.lightingMode == LIGHTING_LAMBERT) {
         diffuse = saturate(NdotL);
     }
+    
+    float32_t3 toEye = normalize(gCamera.worldPosition - input.worldPosition);
+    float32_t3 reflectLight = reflect(gDirectionalLight.direction, normalize(input.normal));
+    float RdotE = dot(reflectLight, toEye);
+    float specularPow = pow(saturate(RdotE), gMaterial.shininess);
+    
+    float32_t3 specular =
+    gDirectionalLight.color.rgb * gDirectionalLight.intensity * specularPow * float32_t3(1.0f, 1.0f, 1.0f);
 
     output.color.rgb =
         baseColor.rgb *
         gDirectionalLight.color.rgb *
         diffuse *
-        gDirectionalLight.intensity;
+        gDirectionalLight.intensity+specular;
 
     output.color.a = baseColor.a;
     if (output.color.a == 0.0) {
         discard;
     };
+    
     return output;
 }
 

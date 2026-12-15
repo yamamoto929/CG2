@@ -9,5 +9,6 @@ namespace RunaEngine{
 		LightingMode lightingMode;
 		float padding[3];
 		RunaEngine::Matrix4x4 uvTransform;
+		float shininess = 1.0f;
 	};
 }

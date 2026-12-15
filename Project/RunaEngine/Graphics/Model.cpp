@@ -57,6 +57,7 @@ namespace RunaEngine{
 					const auto& color = found->second.color;
 					material.color = {material.color.x * color.x, material.color.y * color.y,
 						material.color.z * color.z, material.color.w * color.w};
+					material.shininess = found->second.shininess;
 				}
 				material.lightingMode = parameters.lightingMode;
 				material.uvTransform = parameters.uvTransform;

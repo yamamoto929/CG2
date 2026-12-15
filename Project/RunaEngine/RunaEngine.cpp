@@ -377,7 +377,7 @@ namespace RunaEngine {
 	}
 
 	void Engine::DrawObject3D(Object3D* object, const ModelDrawParameters& parameters) {
-		object->Update(viewMatrix_, projectionMatrix_);
+		object->Update(viewMatrix_, projectionMatrix_, cameraTransform_.translate);
 		renderer_.Draw(*object, parameters);
 	}
 
