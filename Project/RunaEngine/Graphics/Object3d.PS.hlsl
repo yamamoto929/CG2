@@ -56,27 +56,28 @@ PixelShaderOutput main(VertexShaderOutput input)
     float32_t NdotL =
         dot(normalize(input.normal), -gDirectionalLight.direction);
 
-    float32_t diffuse = 1.0f;
+    float32_t cos = 1.0f;
 
     if (gMaterial.lightingMode == LIGHTING_HALF_LAMBERT) {
-        diffuse = pow(saturate(NdotL * 0.5f + 0.5f), 2.0f);
+        cos = pow(saturate(NdotL * 0.5f + 0.5f), 2.0f);
     } else if (gMaterial.lightingMode == LIGHTING_LAMBERT) {
-        diffuse = saturate(NdotL);
+        cos = saturate(NdotL);
     }
     
     float32_t3 toEye = normalize(gCamera.worldPosition - input.worldPosition);
     float32_t3 reflectLight = reflect(gDirectionalLight.direction, normalize(input.normal));
     float RdotE = dot(reflectLight, toEye);
+    
+    float32_t3 halfVector = normalize(-gDirectionalLight.direction + toEye);
+    float NDotH = dot(normalize(input.normal), halfVector);
     float specularPow = pow(saturate(RdotE), gMaterial.shininess);
+    
+    float32_t3 diffuse = gMaterial.color.rgb * textureColor.rgb * gDirectionalLight.color.rgb * cos * gDirectionalLight.intensity;
     
     float32_t3 specular =
     gDirectionalLight.color.rgb * gDirectionalLight.intensity * specularPow * float32_t3(1.0f, 1.0f, 1.0f);
 
-    output.color.rgb =
-        baseColor.rgb *
-        gDirectionalLight.color.rgb *
-        diffuse *
-        gDirectionalLight.intensity+specular;
+    output.color.rgb = diffuse+ specular;
 
     output.color.a = baseColor.a;
     if (output.color.a == 0.0) {
