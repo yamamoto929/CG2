@@ -24,6 +24,8 @@
 #include "RunaEngine/Core/WinApp.h"
 #include "RunaEngine/Graphics/SpriteDrawCommand.h"
 #include "RunaEngine/Core/GameTimer.h"
+#include "RunaEngine/Graphics/PointLight.h"
+#include "RunaEngine/Graphics/SpotLight.h"
 #include <Windows.h>
 #include <cstdint>
 #include <cstddef>
@@ -124,6 +126,8 @@ public:
 		return Multiply(viewMatrix_, projectionMatrix_);
 	}
 	DirectionalLight& GetDirectionalLight() { return directionalLight_; }
+	PointLight& GetPointLight() { return pointLight_; }
+	SpotLight& GetSpotLight() { return spotLight_; }
 	// deltaTime取得
 	float GetDeltaTime()const;
 	void SetParticlePipeline() {
@@ -159,6 +163,8 @@ private:
 	PrimitiveGraphicsPipeline primitiveGraphicsPipeline_;
 	ResourceManager resourceManager_;
 	DirectionalLight directionalLight_;
+	PointLight pointLight_;
+	SpotLight spotLight_;
 	Renderer renderer_;
 	ImGuiManager imGuiManager_;
 
@@ -281,5 +287,7 @@ ImGuiManager& GetImGuiManager();
 TextureManager& GetTextureManager();
 Renderer& GetRenderer();
 DirectionalLight& GetDirectionalLight();
+PointLight& GetPointLight();
+SpotLight& GetSpotLight();
 float GetDeltaTime();
 }

@@ -1,6 +1,8 @@
 #include "Renderer.h"
 #include "DirectXCommon.h"
 #include "DirectionalLight.h"
+#include "PointLight.h"
+#include "SpotLight.h"
 #include "GraphicsPipeline.h"
 #include "Object3D.h"
 #include "Primitive3D.h"
@@ -15,6 +17,8 @@ void Renderer::Initialize(
 	GraphicsPipeline* graphicsPipeline,
 	PrimitiveGraphicsPipeline* primitiveGraphicsPipeline,
 	DirectionalLight* directionalLight,
+	PointLight* pointLight,
+	SpotLight* spotLight,
 	SpriteGraphicsPipeline* spriteGraphicsPipeline
 ) {
 	directXCommon_ = directXCommon;
@@ -22,6 +26,8 @@ void Renderer::Initialize(
 	graphicsPipeline_ = graphicsPipeline;
 	primitiveGraphicsPipeline_ = primitiveGraphicsPipeline;
 	directionalLight_ = directionalLight;
+	pointLight_ = pointLight;
+	spotLight_ = spotLight;
 	spriteGraphicsPipeline_ = spriteGraphicsPipeline;
 }
 
@@ -40,6 +46,8 @@ void Renderer::Begin() {
 void Renderer::Draw(RunaEngine::Object3D& object, const RunaEngine::ModelDrawParameters& parameters) {
 	graphicsPipeline_->Set(GetCommandList(), parameters.blendMode.value_or(object.GetBlendMode()));
 	directionalLight_->SetCommand(GetCommandList(), 3);
+	pointLight_->SetCommand(GetCommandList(), 5);
+	spotLight_->SetCommand(GetCommandList(), 6);
 	object.Draw(GetCommandList(), textureManager_, parameters);
 }
 

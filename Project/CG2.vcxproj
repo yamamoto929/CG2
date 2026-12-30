@@ -221,6 +221,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="RunaEngine\Core\TextureManager.cpp" />
     <ClCompile Include="RunaEngine\Core\WinApp.cpp" />
     <ClCompile Include="RunaEngine\Graphics\DirectionalLight.cpp" />
+    <ClCompile Include="RunaEngine\Graphics\PointLight.cpp" />
+    <ClCompile Include="RunaEngine\Graphics\SpotLight.cpp" />
     <ClCompile Include="RunaEngine\Graphics\GraphicsPipeline.cpp" />
     <ClCompile Include="RunaEngine\Graphics\Model.cpp" />
     <ClCompile Include="RunaEngine\Graphics\ModelLoader.cpp" />
@@ -256,6 +258,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="RunaEngine\Graphics\LightingMode.h" />
     <ClInclude Include="RunaEngine\Graphics\MeshData.h" />
     <ClInclude Include="RunaEngine\Graphics\ModelDrawParameters.h" />
+    <ClInclude Include="RunaEngine\Graphics\PointLight.h" />
+    <ClInclude Include="RunaEngine\Graphics\SpotLight.h" />
     <ClInclude Include="RunaEngine\Graphics\SpriteAnimationClip.h" />
     <ClInclude Include="RunaEngine\Graphics\SpriteAnimator.h" />
     <ClInclude Include="RunaEngine\Graphics\SpriteDrawCommand.h" />

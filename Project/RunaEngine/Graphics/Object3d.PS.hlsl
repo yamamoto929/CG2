@@ -24,11 +24,33 @@ struct Camera
 {
     float32_t3 worldPosition;
 };
+struct PointLight
+{
+    float32_t4 color; // ライトの色
+    float32_t3 position; // ライトの位置
+    float intensity; // 輝度
+    float radius;
+    float decay;
+};
+struct SpotLight
+{
+    float32_t4 color;
+    float32_t3 position;
+    float32_t intensity;
+    float32_t3 direction;
+    float32_t distance;
+    float32_t decay;
+    float32_t cosAngle;
+    float32_t cosFalloffStart;
+};
+
 ConstantBuffer<Material> gMaterial : register(b0);
 Texture2D<float32_t4> gTexture : register(t0);
 SamplerState gSampler : register(s0);
 ConstantBuffer<DirectionalLight> gDirectionalLight : register(b1);
 ConstantBuffer<Camera> gCamera : register(b2);
+ConstantBuffer<PointLight> gPointLight : register(b3);
+ConstantBuffer<SpotLight> gSpotLight : register(b4);
 
 PixelShaderOutput main(VertexShaderOutput input)
 {
@@ -52,6 +74,8 @@ PixelShaderOutput main(VertexShaderOutput input)
         output.color = baseColor;
         return output;
     }
+    
+    float32_t3 pointLightDirection = normalize(input.worldPosition - gPointLight.position);
 
     float32_t NdotL =
         dot(normalize(input.normal), -gDirectionalLight.direction);
@@ -72,13 +96,60 @@ PixelShaderOutput main(VertexShaderOutput input)
     float NDotH = dot(normalize(input.normal), halfVector);
     float specularPow = pow(saturate(RdotE), gMaterial.shininess);
     
-    float32_t3 diffuse = gMaterial.color.rgb * textureColor.rgb * gDirectionalLight.color.rgb * cos * gDirectionalLight.intensity;
+    float32_t3 diffuseDirectionalLight = gMaterial.color.rgb * textureColor.rgb * gDirectionalLight.color.rgb * cos * gDirectionalLight.intensity;
     
-    float32_t3 specular =
+    float32_t3 specularDirectionalLight =
     gDirectionalLight.color.rgb * gDirectionalLight.intensity * specularPow * float32_t3(1.0f, 1.0f, 1.0f);
 
-    output.color.rgb = diffuse+ specular;
+    float32_t3 normal = normalize(input.normal);
+    float32_t distance = length(gPointLight.position - input.worldPosition);
+    float32_t factor = pow(saturate(-distance / gPointLight.radius + 1.0), gPointLight.decay);
+    float32_t3 pointLightColor = gPointLight.color.rgb * gPointLight.intensity * factor;
 
+    // 拡散反射
+    float32_t pointNdotL = dot(normal, -pointLightDirection);
+    float32_t pointDiffuseFactor = saturate(pointNdotL);
+
+    if (gMaterial.lightingMode == LIGHTING_HALF_LAMBERT) {
+        pointDiffuseFactor = pow(saturate(pointNdotL * 0.5f + 0.5f), 2.0f);
+    }
+
+    float32_t3 diffusePointLight =
+    baseColor.rgb * pointLightColor * pointDiffuseFactor;
+
+    // 鏡面反射 
+    float32_t3 pointReflect = reflect(pointLightDirection, normal);
+    float32_t pointRdotE = saturate(dot(pointReflect, toEye));
+    float32_t pointSpecularFactor = pow(pointRdotE, gMaterial.shininess);
+
+    float32_t3 specularPointLight = pointLightColor * pointSpecularFactor;
+    
+    // ============================================
+    // スポットライト
+    // ============================================
+    
+    // 拡散反射
+    float32_t3 spotLightDirectionOnSurface = normalize(input.worldPosition - gSpotLight.position);
+    float32_t spotLightDistance = length(input.worldPosition - gSpotLight.position);
+    float32_t attenuationFactor = pow(saturate(1.0f - spotLightDistance / gSpotLight.distance), gSpotLight.decay);
+    float32_t cosAngle = dot(spotLightDirectionOnSurface, gSpotLight.direction);
+    float32_t falloffFactor = saturate((cosAngle - gSpotLight.cosAngle) / (gSpotLight.cosFalloffStart-gSpotLight.cosAngle));
+    float32_t3 spotLightColor = gSpotLight.color.rgb * gSpotLight.intensity * attenuationFactor * falloffFactor;
+    
+    float32_t spotLightNdotL = dot(normal, -spotLightDirectionOnSurface);
+    float32_t spotLightDiffuseFactor = saturate(spotLightNdotL);
+
+    if (gMaterial.lightingMode == LIGHTING_HALF_LAMBERT) {
+        spotLightDiffuseFactor = pow(saturate(spotLightNdotL * 0.5f + 0.5f), 2.0f);
+    }
+    float32_t3 diffuseSpotLight = baseColor.rgb * spotLightColor * spotLightColor;
+    
+    // 鏡面反射
+    float32_t3 spotLightReflect = reflect(spotLightDirectionOnSurface, normal);
+    float32_t3 specularSpotLight = spotLightColor * pow(saturate(dot(spotLightReflect, toEye)), gMaterial.shininess);
+    output.color.rgb = diffuseDirectionalLight + specularDirectionalLight
+                 + diffusePointLight + specularPointLight
+                 + diffuseSpotLight + specularSpotLight;
     output.color.a = baseColor.a;
     if (output.color.a == 0.0) {
         discard;

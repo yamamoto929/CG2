@@ -5,6 +5,8 @@
 
 class DirectXCommon;
 class DirectionalLight;
+class PointLight;
+class SpotLight;
 class GraphicsPipeline;
 namespace RunaEngine{
 	struct ModelDrawParameters;
@@ -26,6 +28,8 @@ public:
 		GraphicsPipeline* graphicsPipeline,
 		PrimitiveGraphicsPipeline* primitiveGraphicsPipeline,
 		DirectionalLight* directionalLight,
+		PointLight* pointLight,
+		SpotLight* spotLight,
 		SpriteGraphicsPipeline* spriteGraphicsPipeline
 	);
 
@@ -44,5 +48,7 @@ private:
 	GraphicsPipeline* graphicsPipeline_ = nullptr;
 	PrimitiveGraphicsPipeline* primitiveGraphicsPipeline_ = nullptr;
 	DirectionalLight* directionalLight_ = nullptr;
+	PointLight* pointLight_ = nullptr;
+	SpotLight* spotLight_ = nullptr;
 	SpriteGraphicsPipeline* spriteGraphicsPipeline_ = nullptr;
 };

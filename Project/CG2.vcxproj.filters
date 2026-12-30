@@ -75,6 +75,12 @@
     <ClCompile Include="RunaEngine\Graphics\DirectionalLight.cpp">
       <Filter>RunaEngine\Graphics</Filter>
     </ClCompile>
+    <ClCompile Include="RunaEngine\Graphics\PointLight.cpp">
+      <Filter>RunaEngine\Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="RunaEngine\Graphics\SpotLight.cpp">
+      <Filter>RunaEngine\Graphics</Filter>
+    </ClCompile>
     <ClCompile Include="RunaEngine\Graphics\GraphicsPipeline.cpp">
       <Filter>RunaEngine\Graphics</Filter>
     </ClCompile>
@@ -385,6 +391,12 @@
     </ClInclude>
     <ClInclude Include="application\Scene\SceneManager.h">
       <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="RunaEngine\Graphics\PointLight.h">
+      <Filter>RunaEngine\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="RunaEngine\Graphics\SpotLight.h">
+      <Filter>RunaEngine\Graphics</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

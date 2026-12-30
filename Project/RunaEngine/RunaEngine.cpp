@@ -65,7 +65,10 @@ namespace RunaEngine {
 		);
 
 		directionalLight_.Initialize(directXCommon_.GetDevice());
-		renderer_.Initialize(&directXCommon_, &textureManager_, &graphicsPipeline_, &primitiveGraphicsPipeline_, &directionalLight_, &spriteGraphicsPipeline_);
+		pointLight_.Initialize(directXCommon_.GetDevice());
+		spotLight_.Initialize(directXCommon_.GetDevice());
+		renderer_.Initialize(&directXCommon_, &textureManager_, &graphicsPipeline_, &primitiveGraphicsPipeline_,
+			&directionalLight_, &pointLight_, &spotLight_, &spriteGraphicsPipeline_);
 		imGuiManager_.Initialize(winApp_, directXCommon_, textureManager_);
 		buffer_ = CreateBufferResource(
 			directXCommon_.GetDevice(),
@@ -112,6 +115,8 @@ namespace RunaEngine {
 		for (auto& object : drawModelObjects_) { object->BeginFrame(); }
 		resourceManager_.BeginFrame();
 		directionalLight_.BeginFrame();
+		pointLight_.BeginFrame();
+		spotLight_.BeginFrame();
 		frameActive_ = true;
 
 		gameTimer_.Tick();
@@ -149,6 +154,8 @@ namespace RunaEngine {
 			soundManager_.Shutdown();
 			input_.reset();
 			directionalLight_.Shutdown();
+			pointLight_.Shutdown();
+			spotLight_.Shutdown();
 			graphicsPipeline_.Shutdown(); spriteGraphicsPipeline_.Shutdown(); primitiveGraphicsPipeline_.Shutdown();
 			textureManager_.Shutdown(); shaderCompiler_.Shutdown();
 			if (IsWindow(winApp_.GetHwnd())) { DestroyWindow(winApp_.GetHwnd()); }
@@ -836,6 +843,14 @@ namespace RunaEngine {
 
 	DirectionalLight& GetDirectionalLight() {
 		return GetEngine().GetDirectionalLight();
+	}
+
+	PointLight& GetPointLight() {
+		return GetEngine().GetPointLight();
+	}
+
+	SpotLight& GetSpotLight() {
+		return GetEngine().GetSpotLight();
 	}
 
 	float GetDeltaTime()
